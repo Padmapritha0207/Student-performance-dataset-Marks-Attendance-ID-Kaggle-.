@@ -1,0 +1,63 @@
+#include <stdio.h>
+
+#define MAX 100
+
+// Structure to store student details
+struct Student {
+    int id;
+    float attendance;
+    float marks;
+};
+
+int main() {
+    struct Student s[MAX];
+    int n, i;
+    float totalMarks = 0, totalAttendance = 0;
+
+    printf("Enter number of students: ");
+    scanf("%d", &n);
+
+    // Input student data
+    for (i = 0; i < n; i++) {
+        printf("\nEnter details for Student %d\n", i + 1);
+        printf("ID: ");
+        scanf("%d", &s[i].id);
+        printf("Attendance (in %%): ");
+        scanf("%f", &s[i].attendance);
+        printf("Marks (in %%): ");
+        scanf("%f", &s[i].marks);
+
+        totalMarks += s[i].marks;
+        totalAttendance += s[i].attendance;
+    }
+
+    // Calculate average
+    float avgMarks = totalMarks / n;
+    float avgAttendance = totalAttendance / n;
+
+    // Display data
+    printf("\n---------------- Student Performance Report ----------------\n");
+    printf("ID\tAttendance(%%)\tMarks(%%)\tPerformance\n");
+    for (i = 0; i < n; i++) {
+        printf("%d\t%.2f\t\t%.2f\t\t", s[i].id, s[i].attendance, s[i].marks);
+        if (s[i].marks >= 85)
+            printf("Excellent\n");
+        else if (s[i].marks >= 70)
+            printf("Good\n");
+        else if (s[i].marks >= 50)
+            printf("Average\n");
+        else
+            printf("Poor\n");
+    }
+
+    printf("\nAverage Attendance: %.2f%%", avgAttendance);
+    printf("\nAverage Marks: %.2f%%\n", avgMarks);
+
+    // Correlation analysis (basic observation)
+    if (avgAttendance > 80 && avgMarks > 80)
+        printf("Observation: Higher attendance leads to better performance.\n");
+    else
+        printf("Observation: Attendance has moderate or low impact on performance.\n");
+
+    return 0;
+}
